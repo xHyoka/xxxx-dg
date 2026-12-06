@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#fbf6ec">
+  <title>Doğum günün kutlu olsun 🎂</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="app">
+
+    <!-- 1) Açılış -->
+    <section id="intro" class="screen active">
+      <div class="intro-card">
+        <div class="cake" aria-hidden="true">🎂</div>
+        <h1 id="introTitle"></h1>
+        <p id="introText" class="lead"></p>
+        <p id="lockMsg" class="lock" hidden></p>
+        <button id="startBtn" class="btn big">Başla</button>
+        <p class="tiny">Müzik için sesi aç 🎧</p>
+      </div>
+    </section>
+
+    <!-- 2) Boyama sayfaları -->
+    <section id="page" class="screen">
+      <header class="topbar">
+        <span class="bday">🎂 Doğum günün kutlu olsun</span>
+        <span id="pageNo" class="pill"></span>
+      </header>
+      <h2 id="pageTitle"></h2>
+      <p class="hint">Bir renk seç, aynı numaralı karelere dokun.</p>
+
+      <div class="viewport" id="viewport"><canvas id="board"></canvas></div>
+
+      <div class="tools">
+        <button id="zoomOut" class="mini" aria-label="Uzaklaştır">−</button>
+        <button id="zoomIn" class="mini" aria-label="Yakınlaştır">+</button>
+        <button id="modeBtn" class="mini wide">Alan doldur: açık</button>
+        <button id="devBtn" class="mini wide" hidden>Otomatik tamamla</button>
+      </div>
+
+      <div class="progress"><div id="progFill"></div></div>
+      <div id="palette" class="palette"></div>
+
+      <button id="nextFloat" class="btn float" hidden>Sonraki sayfa →</button>
+
+      <div id="reveal" class="reveal" hidden>
+        <div class="card">
+          <button id="revealClose" class="x" aria-label="Kapat">×</button>
+          <div class="spark" aria-hidden="true">✨</div>
+          <h3 id="revealTitle">Sayfa tamam!</h3>
+          <p id="note"></p>
+          <button id="nextBtn" class="btn">Sonraki sayfa →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3) Galeri -->
+    <section id="gallery" class="screen">
+      <header class="topbar"><span class="bday">🎂 Doğum günün kutlu olsun</span></header>
+      <h2 id="galleryTitle"></h2>
+      <p id="galleryText" class="lead"></p>
+      <div id="galleryGrid" class="grid"></div>
+      <button id="toFinal" class="btn big">Son sürpriz →</button>
+    </section>
+
+    <!-- 4) Final -->
+    <section id="final" class="screen">
+      <div class="final-card">
+        <div class="cake" aria-hidden="true">🎉</div>
+        <h1 id="finalTitle"></h1>
+        <p id="finalNote" class="lead"></p>
+        <a id="blendBtn" class="btn" target="_blank" rel="noopener" hidden>Blend'imiz 🎧</a>
+        <button id="replayBtn" class="btn ghost">Tekrar patlat 🎆</button>
+      </div>
+    </section>
+  </main>
+
+  <div id="musicbar" class="musicbar" hidden>
+    <button id="musicToggle" aria-label="Oynat / duraklat">⏸</button>
+    <span id="musicTitle">♪</span>
+    <button id="musicNext" aria-label="Sonraki şarkı">⏭</button>
+  </div>
+
+  <div id="lightbox" class="lightbox" hidden><img alt=""><p></p></div>
+  <canvas id="fx"></canvas>
+  <div id="toast" class="toast" role="status"></div>
+  <audio id="audio" preload="none"></audio>
+
+  <script src="config.js"></script>
+  <script src="pages-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
